@@ -29,7 +29,7 @@ resource "aws_eks_cluster" "my_eks_cluster" {
 
 resource "aws_key_pair" "my_nodegroup_keypair" {
   key_name   = var.nodegroup_keyname
-  public_key = file("${path.module}/mtckey.pub")
+  public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJUdSWoZx/kv4XPHSBr7yBgnt/DkCiOWUeUHxhAoHdIP"
 }
 
 resource "aws_eks_node_group" "my_eks_nodegroup" {
