@@ -40,7 +40,6 @@ resource "helm_release" "lbc_helm_release" {
   ]
 
   depends_on = [
-    aws_eks_cluster.my_eks_cluster,
     aws_iam_role.lbc_irsa_iam_role,
     aws_iam_role_policy_attachment.lbc_iam_policy_attachment
   ]
