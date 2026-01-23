@@ -10,7 +10,7 @@ resource "helm_release" "lbc_helm_release" {
   set = [
     {
       name  = "cluster.name"
-      value = aws_eks_cluster.my_eks_cluster.id
+      value = "${aws_eks_cluster.my_eks_cluster.id}"
     },
     {
       name  = "region"
@@ -18,7 +18,7 @@ resource "helm_release" "lbc_helm_release" {
     },
     {
       name  = "vpcId"
-      value = aws_vpc.my_vpc.id
+      value = "${aws_vpc.my_vpc.id}"
     },
     {
       name  = "serviceAccount.create"
@@ -30,7 +30,7 @@ resource "helm_release" "lbc_helm_release" {
     },
     {
       name  = "serviceAccount.annotations.eks\\.amazonaws\\.com/role-arn"
-      value = aws_iam_role.lbc_irsa_iam_role[count.index].arn
+      value = "${aws_iam_role.lbc_irsa_iam_role[count.index].arn}"
     },
     {
       name  = "image.repository"
