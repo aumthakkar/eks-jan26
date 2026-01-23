@@ -1,5 +1,5 @@
 output "cluster_name" {
-  value = aws_eks_cluster.my_eks_cluster.id
+  value = var.cluster_name
 }
 
 output "cluster_endpoint" {

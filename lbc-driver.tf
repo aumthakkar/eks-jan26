@@ -14,7 +14,7 @@ resource "helm_release" "lbc_helm_release" {
     },
     {
       name  = "region"
-      value = var.aws_region
+      value = "${var.aws_region}"
     },
     {
       name  = "vpcId"
