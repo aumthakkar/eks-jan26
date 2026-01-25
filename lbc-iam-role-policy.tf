@@ -11,9 +11,9 @@ data "http" "lbc_iam_raw_policy" {
 resource "aws_iam_policy" "lbc_iam_policy" {
   count = var.create_lb_controller ? 1 : 0
 
-  name        = "test_policy"
+  name        = "${var.name_prefix}-lbc-iam-policy"
   path        = "/"
-  description = "My test policy"
+  description = "My LBC IAM Policy"
 
   policy = data.http.lbc_iam_raw_policy[count.index].response_body
 
@@ -32,7 +32,7 @@ resource "aws_iam_role" "lbc_irsa_iam_role" {
     Version = "2012-10-17"
     Statement = [
       {
-        Action = "sts:AssumeRolWithWebIdentity"
+        Action = "sts:AssumeRoleWithWebIdentity"
         Effect = "Allow"
         Sid    = ""
         Principal = {
