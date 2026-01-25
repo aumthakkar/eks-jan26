@@ -9,7 +9,7 @@ resource "helm_release" "lbc_helm_release" {
 
   set = [
     {
-      name  = "cluster.name"
+      name  = "clusterName"
       value = "${aws_eks_cluster.my_eks_cluster.id}"
     },
     {
